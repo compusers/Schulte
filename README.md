@@ -1,6 +1,6 @@
 # Schulte25
 
-Aplicación web progresiva (PWA) de entrenamiento de atención y búsqueda visual mediante tablas de Schulte. Cada partida tiene una duración máxima de 25 segundos. La versión 2.0.1 utiliza HTML5, CSS y JavaScript sin dependencias externas; PHP 8.1 o superior es opcional para sincronizar historiales.
+Aplicación web progresiva (PWA) de entrenamiento de atención y búsqueda visual mediante tablas de Schulte. Cada partida tiene una duración máxima de 25 segundos. La versión 2.1.0 utiliza HTML5, CSS y JavaScript sin dependencias externas; PHP 8.1 o superior es opcional para sincronizar historiales.
 
 ## Funcionalidades
 
@@ -27,7 +27,7 @@ Antes de conectar Git a una instalación existente, debe respaldarse el contenid
 
 | Archivo | Función |
 |---|---|
-| `index.html` | Aplicación autocontenida con estilos y scripts de la misma versión |
+| `index.html` | Aplicación con estilos integrados y scripts versionados |
 | `styles.css` | Fuente de estilos responsive |
 | `core.js` | Motor de juego, reglas, validación y métricas |
 | `app.js` | Interfaz, cronómetro, perfiles, almacenamiento e integración |
@@ -38,7 +38,7 @@ Antes de conectar Git a una instalación existente, debe respaldarse el contenid
 | `integracion/` | Adaptador y ejemplo de PequeLab |
 | `tests/` | Pruebas unitarias y control de calidad |
 
-Los archivos CSS y JavaScript se conservan como fuentes de mantenimiento. Cualquier modificación en ellos debe incorporarse también a los bloques correspondientes de `index.html` y validarse antes de publicar. Las actualizaciones de la PWA deben mantener coherencia entre el identificador de versión del HTML y el Service Worker.
+Los archivos CSS y JavaScript se conservan como fuentes de mantenimiento. Los scripts de producción se publican bajo `assets/<versión>/` y deben coincidir con sus fuentes. Los estilos permanecen integrados en el HTML. Las actualizaciones de la PWA deben mantener coherencia entre el identificador de versión del HTML y el Service Worker.
 
 ## Datos y métricas
 
@@ -48,14 +48,13 @@ La precisión corresponde a aciertos / (aciertos + errores). El mejor tiempo se 
 
 ## Sincronización opcional
 
-`sync.php` requiere HTTPS y PHP 8.1+. El almacenamiento se ubica fuera de la raíz web, en `dirname(DOCUMENT_ROOT)/schulte-private` por defecto, o en la ruta privada absoluta definida mediante `SCHULTE_SYNC_DIR`. Debe verificarse que ningún sitio del hosting exponga dicha carpeta y que PHP tenga los permisos necesarios.
-
-La clave aleatoria de 256 bits funciona como credencial de acceso a un historial. No debe publicarse, compartirse ni almacenarse en el repositorio. La API permite combinar historiales y eliminar la copia remota; no implementa cuentas, recuperación de claves ni cifrado de extremo a extremo. La sincronización es manual y la deduplicación utiliza identificadores de partida. El borrado remoto no elimina las copias locales. Se requieren límites de solicitudes y almacenamiento a nivel de servidor para la exposición pública del endpoint; el servicio no incluye cuotas globales. Si la sincronización no se utiliza, puede restringirse el acceso al endpoint.
+La sincronización está deshabilitada por defecto. Para habilitarla se requiere HTTPS, PHP 8.1+, un directorio absoluto privado existente con permisos 0700, y las variables de entorno descritas en [SEGURIDAD.md](SEGURIDAD.md). Las altas se controlan independientemente. Las credenciales nuevas son aleatorias, emitidas por el servidor; las anteriores se conservan únicamente durante la sesión activa. Las operaciones de rotación y borrado revocan la clave anterior. Los resultados son autodeclarados, no evaluaciones verificadas.
 
 ## Pruebas
 
 ```bash
-node --test tests/core.test.cjs
+node --test tests/*.test.cjs
+bash tests/sync.test.sh
 php -l sync.php
 ```
 

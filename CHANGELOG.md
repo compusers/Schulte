@@ -1,5 +1,14 @@
 # Historial de versiones
 
+## 2.1.0 — Seguridad y disponibilidad
+
+- Políticas HTTP, HTTPS, CSP sin scripts inline y protección de archivos de mantenimiento.
+- Sincronización deshabilitada por defecto; altas explícitas, cuotas globales y límites de solicitudes.
+- Credenciales efímeras en cliente, rotación y revocación; almacenamiento privado obligatorio.
+- Retención configurable, registro acotado de operaciones y validación de respaldos.
+- Recursos versionados, actualización coordinada del Service Worker y compatibilidad PequeLab.
+- Resultados identificados como práctica no verificada y pruebas de regresión.
+
 ## 2.0.1
 
 ### Correcciones

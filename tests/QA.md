@@ -37,3 +37,8 @@ Las pruebas de interfaz incluyeron modo descendente, letras con Ñ, cancelación
 - Integración efectiva del adaptador con el backend de PequeLab.
 
 La publicación del código en Git no acredita por sí sola el despliegue de Hostinger ni las verificaciones anteriores.
+
+
+## 2.1.0
+
+La matriz de regresión incluye sintaxis PHP, motor, coherencia de scripts versionados y restricciones de la API con datos sintéticos. El despliegue HTTPS, cabeceras efectivas, caché del navegador, cuotas del proveedor y pruebas de integración requieren verificación en el entorno de destino. No se certifican resultados de producción sin evidencia de ejecución.

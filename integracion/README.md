@@ -54,3 +54,8 @@ El backend anfitrión debe verificar nuevamente los datos, autenticar la sesión
 ## Privacidad y alcance educativo
 
 La incorporación de la actividad debe respetar las políticas de edad, consentimiento y privacidad aplicables. Se recomienda comenzar con tableros de 3×3 o 4×4. Los resultados representan práctica de búsqueda visual, no una evaluación diagnóstica. La transmisión de datos de menores requiere controles y autorizaciones correspondientes.
+
+
+## Seguridad de integración
+
+La versión 2.1.0 mantiene el mismo origen como requisito. Los resultados recibidos son métricas de práctica autodeclaradas y no deben utilizarse como calificaciones certificadas. La identidad de estudiantes y el acceso a sus expedientes corresponden a la plataforma anfitriona.

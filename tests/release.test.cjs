@@ -1,0 +1,5 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+test('versioned scripts match sources and no inline JS in index',()=>{const h=read('index.html');assert(h.includes('data-schulte-release="2.1.0"'));assert(!/<script\s*>/.test(h));for(const name of ['core.js','app.js']){assert(h.includes('assets/2.1.0/'+name));assert.equal(read(name),read('assets/2.1.0/'+name));}assert(read('sw.js').includes("RELEASE='2.1.0'"));});
+test('production API defaults to disabled and uses bounded storage',()=>{const p=read('sync.php');assert(p.includes("getenv('SCHULTE_SYNC_ENABLED')!=='1'"));assert(p.includes('LOCK_EX|LOCK_NB'));assert(p.includes('$maxHistories=1000'));assert(p.includes('$maxTotal=128*1024*1024'));assert(!p.includes("$hash.'.lock'"));});
+test('credential persistence is removed and import bounded',()=>{const p=read('app.js');assert(p.includes('profiles:state.profiles.map(({key,...p})=>p)'));assert(p.includes('MAX_PROFILES=32'));assert(p.includes('MAX_IMPORT_ROWS=50000'));});

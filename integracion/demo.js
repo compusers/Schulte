@@ -1,0 +1,1 @@
+const f=document.getElementById('schulte');SchultePequeLab.connect(f,{onResult:r=>{document.getElementById('result').textContent=JSON.stringify(r,null,2);}});
