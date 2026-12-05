@@ -2,15 +2,6 @@
   function create(env){
     let context=null, serial=0, player=null;
     const tones={correct:[740,.12],wrong:[220,.20],start:[520,.18],complete:[880,.25],timeout:[300,.22],test:[660,.25]};
-    const patterns={correct:100,wrong:[100,55,100],start:120,complete:[100,55,160],timeout:[120,60,120],test:400};
-    const motor=()=>typeof env.navigator?.vibrate==='function'?env.navigator.vibrate:typeof env.navigator?.webkitVibrate==='function'?env.navigator.webkitVibrate:null;
-    function vibrate(kind){
-      const fn=motor();if(!fn)return {ok:false,reason:'unsupported'};
-      if(env.document?.visibilityState==='hidden')return {ok:false,reason:'hidden'};
-      if(env.navigator?.userActivation?.hasBeenActive===false&&env.navigator?.userActivation?.isActive!==true)return {ok:false,reason:'activation'};
-      try{return fn.call(env.navigator,patterns[kind]||patterns.test)===true?{ok:true}:{ok:false,reason:'blocked'};}catch{return {ok:false,reason:'blocked'};}
-    }
-    function stopVibration(){try{motor()?.call(env.navigator,0);}catch{}}
     function stopSound(){serial++;try{player?.pause();}catch{}}
     function wav(freq,duration){
       const rate=16000,n=Math.round(rate*duration),bytes=new Uint8Array(44+n*2),v=new DataView(bytes.buffer);
@@ -46,7 +37,7 @@
         o.start(t);o.stop(t+duration+.01);return {ok:true,method:'webaudio'};
       }catch{return fallback(freq,duration,id);}
     }
-    return {sound,vibrate,stopSound,stopVibration,canVibrate:()=>!!motor(),canSound:()=>!!(env.AudioContext||env.webkitAudioContext||env.Audio)};
+    return {sound,stopSound,canSound:()=>!!(env.AudioContext||env.webkitAudioContext||env.Audio)};
   }
   return {create};
 });

@@ -1,11 +1,17 @@
 # Historial de versiones
 
+## 2.2.1 — Simplificación de controles
+
+- Retroalimentación acústica y visual como mecanismos de confirmación durante la partida.
+- Simplificación del encabezado y de los ajustes del dispositivo.
+- Depuración de preferencias obsoletas y retirada de recursos de distribuciones anteriores.
+- Actualización del Service Worker y conservación de perfiles, estadísticas e historiales.
+
 ## 2.2.0 — Experiencia de juego móvil
 
 - Interfaz centrada en tablero y marcadores, navegación inferior para juego, desafío diario y progreso.
-- Controles de sonido, vibración y ajustes con iconos y estados accesibles.
+- Controles de sonido y ajustes con iconos y estados accesibles.
 - Ajustes independientes de la partida, temas claro, cálido y oscuro persistentes.
-- Vibración directa en la interacción, prueba manual de 400 ms y diagnóstico de compatibilidad y activación.
 - Recursos versionados, migración de caché y conservación de perfiles e historiales.
 
 ## 2.1.2 — Integridad de exportaciones y regresión
@@ -18,7 +24,7 @@
 
 - Desbloqueo explícito de Web Audio y reproducción posterior a la reanudación del contexto.
 - Alternativa WAV local para navegadores sin Web Audio o con reanudación fallida.
-- Pruebas independientes de sonido y vibración, patrones diferenciados y avisos de compatibilidad.
+- Pruebas de sonido y avisos de compatibilidad.
 - Recursos versionados, compatibilidad PequeLab y política CSP para audio local.
 - Pruebas automatizadas con dispositivos simulados; verificación física pendiente.
 
@@ -56,7 +62,7 @@
 
 ## 1.3.0
 
-- Sonido, vibración y nueve logros.
+- Sonido y nueve logros.
 
 ## 1.2.0
 

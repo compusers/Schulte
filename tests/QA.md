@@ -33,7 +33,7 @@ Las pruebas de interfaz incluyeron modo descendente, letras con Ñ, cancelación
 - Persistencia real del almacenamiento local y actualización de instalaciones anteriores.
 - Configuración de caché HTTP y CSP del hosting.
 - Sincronización de extremo a extremo entre navegador y PHP.
-- Audio, vibración y experiencia táctil en hardware móvil, incluido Safari/iOS.
+- Audio y experiencia táctil en hardware móvil, incluido Safari/iOS.
 - Integración efectiva del adaptador con el backend de PequeLab.
 
 La publicación del código en Git no acredita por sí sola el despliegue de Hostinger ni las verificaciones anteriores.
@@ -45,12 +45,16 @@ La matriz de regresión incluye sintaxis PHP, motor, coherencia de scripts versi
 
 ## 2.1.1
 
-Las pruebas de retroalimentación simulan la reanudación del contexto de audio, reproducción WAV alternativa, vibración, ausencia de API y bloqueo. La salida acústica y háptica requiere comprobación en hardware real. La API PHP conserva el código de 2.1.0. Los resultados de práctica continúan sin certificación de integridad.
+Las pruebas de retroalimentación simulan la reanudación del contexto de audio, reproducción WAV alternativa, ausencia de API y bloqueo. La salida acústica requiere comprobación en hardware real. La API PHP conserva el código de 2.1.0. Los resultados de práctica continúan sin certificación de integridad.
 
 ## 2.1.2
 
-La regresión cubre la normalización de fechas de respaldo antes de exportar CSV. La prueba de frecuencia evita depender de la duración restante de la ventana de un minuto. La verificación acústica y háptica en hardware real y la validación del despliegue permanecen independientes de las pruebas unitarias.
+La regresión cubre la normalización de fechas de respaldo antes de exportar CSV. La prueba de frecuencia evita depender de la duración restante de la ventana de un minuto. La verificación acústica en hardware real y la validación del despliegue permanecen independientes de las pruebas unitarias.
 
 ## 2.2.0
 
-La regresión de distribución contempla la presencia de secciones de navegación, ajustes, temas, controles de retroalimentación y coherencia de recursos versionados. Las pruebas de vibración incluyen disponibilidad, activación del usuario, contexto oculto, rechazo y llamada compatible con el objeto Navigator. La comprobación visual en navegadores y la percepción física en dispositivos requieren ejecución en el entorno de destino; no se certifican a partir de inspección estática.
+La regresión de distribución contempla la presencia de secciones de navegación, ajustes, temas, controles de retroalimentación y coherencia de recursos versionados. La comprobación visual en navegadores y la percepción física en dispositivos requieren ejecución en el entorno de destino; no se certifican a partir de inspección estática.
+
+## 2.2.1
+
+La regresión de distribución comprueba la coincidencia entre scripts fuente y versionados, los controles del encabezado, la navegación y el contrato del módulo de audio. La verificación visual, la reproducción acústica en hardware y el despliegue efectivo requieren pruebas de ejecución.
