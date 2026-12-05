@@ -46,3 +46,7 @@ La matriz de regresión incluye sintaxis PHP, motor, coherencia de scripts versi
 ## 2.1.1
 
 Las pruebas de retroalimentación simulan la reanudación del contexto de audio, reproducción WAV alternativa, vibración, ausencia de API y bloqueo. La salida acústica y háptica requiere comprobación en hardware real. La API PHP conserva el código de 2.1.0. Los resultados de práctica continúan sin certificación de integridad.
+
+## 2.1.2
+
+La regresión cubre la normalización de fechas de respaldo antes de exportar CSV. La prueba de frecuencia evita depender de la duración restante de la ventana de un minuto. La verificación acústica y háptica en hardware real y la validación del despliegue permanecen independientes de las pruebas unitarias.

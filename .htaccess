@@ -1,4 +1,4 @@
-# Schulte25 2.1.1 - Apache / LiteSpeed
+# Schulte25 2.1.2 - Apache / LiteSpeed
 Options -Indexes
 DirectoryIndex index.html
 <IfModule mod_rewrite.c>

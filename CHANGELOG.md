@@ -1,5 +1,11 @@
 # Historial de versiones
 
+## 2.1.2 — Integridad de exportaciones y regresión
+
+- Normalización de las fechas importadas a ISO 8601 con año de cuatro dígitos para evitar fórmulas en exportaciones CSV.
+- Prueba de regresión de fechas heredadas y endurecimiento de la prueba de frecuencia frente al cambio de minuto.
+- Conservación de la retroalimentación móvil y las restricciones de sincronización de 2.1.1.
+
 ## 2.1.1 — Retroalimentación móvil
 
 - Desbloqueo explícito de Web Audio y reproducción posterior a la reanudación del contexto.

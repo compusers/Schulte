@@ -32,3 +32,7 @@ El endurecimiento de aplicación no sustituye los límites de procesos, CPU, dis
 ## Política de medios en 2.1.1
 
 La política CSP admite audio del mismo origen y datos WAV generados localmente. La directiva script-src permanece restringida al mismo origen, sin JavaScript inline. La protección de perfiles locales no equivale a autenticación. Los resultados autodeclarados no deben tratarse como una evaluación certificada.
+
+## Exportaciones en 2.1.2
+
+Las fechas de partidas se normalizan a ISO 8601 con año de cuatro dígitos antes de almacenar o exportar. Los datos de origen siguen siendo autodeclarados; la normalización evita interpretar fechas importadas como fórmulas en hojas de cálculo, pero no certifica el rendimiento.
