@@ -1,0 +1,22 @@
+# Entorno y credenciales locales
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.log
+
+# Datos privados y respaldos
+schulte-private/
+backups/
+backup/
+*.zip
+*.csv
+*.lock
+
+# Archivos de desarrollo
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
