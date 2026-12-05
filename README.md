@@ -1,71 +1,68 @@
 # Schulte25
 
-Aplicación web progresiva (PWA) de entrenamiento de atención y búsqueda visual mediante tablas de Schulte. Cada partida tiene una duración máxima de 25 segundos. La versión 2.2.1 utiliza HTML5, CSS y JavaScript sin dependencias externas; PHP 8.1 o superior es opcional para sincronizar historiales.
+Aplicación web progresiva de entrenamiento visual y búsqueda secuencial. La versión 3.0.0 funciona con HTML, CSS y JavaScript sin dependencias externas de producción. La sincronización opcional requiere PHP 8.1 o superior.
 
-## Funcionalidades
+## Experiencia de juego
 
-- Tableros aleatorios de 3×3 a 7×7, secuencias ascendentes, descendentes y alfabéticas (hasta 5×5, con Ñ).
-- Validación consecutiva, cronómetro, aciertos, errores y finalización automática.
-- Perfiles locales, retos diarios reproducibles, objetivos semanales, rachas y nueve logros.
-- Estadísticas filtradas por nivel, modo y periodo; exportación CSV, respaldo JSON y restauración sin duplicados.
-- Sonido y alternativa monocromática.
-- Instalación PWA y recursos offline versionados.
-- Sincronización manual opcional mediante API PHP y clave privada.
-- Adaptador de integración con PequeLab mediante eventos del mismo origen.
+- Inicio, desafíos diarios, progreso y ajustes independientes.
+- Niveles de 3×3 a 9×9, desbloqueables mediante retos ascendentes completados. Los niveles utilizados previamente permanecen disponibles.
+- Siete modalidades: ascendente, descendente, letras, alfanumérica, alternancia Schulte-Gorbov, memoria visual y operaciones.
+- Cuenta regresiva de tres segundos; el cronómetro de juego comienza al revelar el tablero. Memoria visual incorpora cinco segundos de observación.
+- Reto clásico de 25 segundos, tiempos configurables de 40, 60, 90 o 120 segundos y modo Zen con protección técnica de una hora.
+- Récords por configuración, puntos, experiencia XP, objetivos semanales, logros y recomendación de nivel.
+- Calendario de desafíos reproducibles, práctica de fechas anteriores y trofeos mensuales por completar todos los días del mes.
+- Estadísticas comparables por nivel, modalidad y límite: precisión, tiempos, mediana, variación mediana, mejora y mapas por posición de hasta 100 partidas recientes.
+- Temas claro, cálido, oscuro y alto contraste, fichas monocromáticas, controles accesibles, audio y compatibilidad con movimiento reducido.
+- Instalación PWA, funcionamiento offline tras instalación de recursos y respaldo JSON/CSV.
 
-La herramienta se destina a la práctica personal; no constituye una evaluación clínica ni un instrumento diagnóstico estandarizado.
-
-## Despliegue
-
-Producción: [schulte.arturdevs.net](https://schulte.arturdevs.net/). La rama de publicación es `main`.
-
-El directorio de despliegue de Hostinger debe coincidir con la raíz web efectiva del subdominio. El repositorio contiene directamente `index.html`; no requiere Node.js, compilación, Composer ni MySQL para operar. HTTPS es obligatorio para la instalación PWA y la sincronización en producción.
-
-Antes de conectar Git a una instalación existente, debe respaldarse el contenido actual y verificarse el procedimiento de despliegue del hosting. Deben conservarse la configuración propia del servidor, el almacenamiento privado y el origen web. Para actualizar desde una versión anterior, se recomienda seguir [la guía de actualización](ACTUALIZAR-2.0.1.md).
+Los resultados son métricas de práctica personal, no evaluaciones clínicas ni clasificaciones certificadas.
 
 ## Arquitectura
 
-| Archivo | Función |
+La distribución vigente se ubica en `assets/3.0.0/`. Los recursos de 2.2.1 se conservan temporalmente para ventanas ya abiertas; no se cargan en 3.0.0.
+
+| Módulo | Responsabilidad |
 |---|---|
-| `index.html` | Aplicación con estilos integrados y scripts versionados |
-| `styles.css` | Fuente de estilos responsive |
-| `core.js` | Motor de juego, reglas, validación y métricas |
-| `feedback.js` | Retroalimentación de audio, con detección de capacidad |
-| `app.js` | Interfaz, cronómetro, perfiles, almacenamiento e integración |
-| `sw.js` | Service Worker y caché versionada |
-| `manifest.webmanifest` | Metadatos e iconos PWA |
-| `sync.php` | API opcional de sincronización |
-| `repair-2.0.1.html` | Recuperación de caché sin eliminar datos locales |
-| `integracion/` | Adaptador y ejemplo de PequeLab |
-| `tests/` | Pruebas unitarias y control de calidad |
+| core.js | Reglas y compatibilidad de retos e historiales originales |
+| rules.js | Configuraciones, validación, secuencias y métricas |
+| round.js | Estado y cronómetro de una partida |
+| feedback.js | Audio local |
+| storage.js | IndexedDB, migración y respaldo |
+| ui.js | Operaciones DOM y exportación |
+| game.js | Interacción con tablero y estados de partida |
+| views.js | Inicio, selector, calendario y estadísticas |
+| settings.js | Preferencias, perfiles y sincronización |
+| app.js | Inicialización, navegación y coordinación |
+| styles.css | Temas, componentes y diseño adaptable |
+| server/validation.php | Validación del contrato de sincronización |
+| sync.php | API y controles de acceso, frecuencia y cuotas |
+| sw.js | Recursos offline y actualización versionada |
 
-Los archivos CSS y JavaScript se conservan como fuentes de mantenimiento. Los scripts de producción se publican bajo `assets/<versión>/` y deben coincidir con sus fuentes. Los estilos permanecen integrados en el HTML. Las actualizaciones de la PWA deben mantener coherencia entre el identificador de versión del HTML y el Service Worker.
+No existe compilación ni instalación de dependencias en el servidor. La interfaz actualiza el cronómetro de forma independiente, usa delegación de eventos para el tablero y carga las estadísticas al abrir su pantalla. El mapa de calor limita su cálculo a las últimas 100 partidas comparables. IndexedDB guarda registros por partida, no el historial completo en cada selección.
 
-## Datos y métricas
+## Datos y privacidad
 
-El estado se almacena en `schulte25.state.v2`. El historial anterior `schulte25.history.v1` se importa automáticamente cuando no existe un estado v2 válido. Los perfiles no son cuentas autenticadas. Los datos se guardan localmente sin cifrado; se recomienda realizar respaldos periódicos.
+El estado v2 y el historial v1 se migran al primer arranque; los originales se conservan. IndexedDB utiliza un almacén de metadatos y otro de partidas con índice de perfil. La alternativa local se utiliza si el navegador no ofrece IndexedDB. Los respaldos v2 y v3 se admiten con validación y límites; las credenciales no se guardan en los respaldos. Los registros históricos sin detalle por posición no generan muestras artificiales.
 
-La precisión corresponde a aciertos / (aciertos + errores). El mejor tiempo se calcula exclusivamente sobre tableros completados. Los resultados deben compararse en condiciones equivalentes de tamaño, modo, dispositivo y configuración visual. La fecha del reto diario utiliza el calendario local; los resultados no constituyen un ranking verificado.
+La sincronización por clave es opcional y está deshabilitada por defecto. No exige registro con correo electrónico. El servidor genera credenciales aleatorias, admite rotación y revocación, y requiere un directorio privado con permisos adecuados. Las cuentas por clave son historiales remotos privados, no cuentas personales autenticadas mediante contraseña. Los perfiles locales no son fronteras de autorización. Consultar [SEGURIDAD.md](SEGURIDAD.md).
 
-## Sincronización opcional
+## Despliegue
 
-La sincronización está deshabilitada por defecto. Para habilitarla se requiere HTTPS, PHP 8.1+, un directorio absoluto privado existente con permisos 0700, y las variables de entorno descritas en [SEGURIDAD.md](SEGURIDAD.md). Las altas se controlan independientemente. Las credenciales nuevas son aleatorias, emitidas por el servidor; las anteriores se conservan únicamente durante la sesión activa. Las operaciones de rotación y borrado revocan la clave anterior. Los resultados son autodeclarados, no evaluaciones verificadas.
+Producción: https://schulte.arturdevs.net/ · Rama `main`.
 
-## Pruebas
+Publicar el contenido del repositorio en la raíz efectiva del subdominio mediante Git. No se requiere compilación, GitHub Actions ni Node.js en producción. Mantener HTTPS, las reglas de `.htaccess` y el almacenamiento privado fuera de la raíz pública.
+
+La [guía de actualización](ACTUALIZAR-2.0.1.md) describe la recuperación de caché sin borrar datos. El adaptador de [PequeLab](integracion/README.md) conserva el contrato original del modo embebido.
+
+## Pruebas locales
+
+Con Node.js 22 y PHP 8.1+:
 
 ```bash
 node --test tests/*.test.cjs
-bash tests/sync.test.sh
 php -l sync.php
+php -l server/validation.php
+bash tests/sync.test.sh
 ```
 
-Los resultados y las verificaciones pendientes se detallan en [el informe de calidad](tests/QA.md). La documentación de integración se encuentra en [integracion/README.md](integracion/README.md). El historial de versiones se mantiene en [CHANGELOG.md](CHANGELOG.md).
-
-## Retroalimentación del dispositivo
-
-El sonido dispone de una prueba independiente en Ajustes. El audio utiliza Web Audio con activación mediante interacción directa y una alternativa WAV local. La reproducción depende del volumen multimedia y de la compatibilidad del navegador.
-
-## Interfaz de juego 2.2.1
-
-La pantalla de juego muestra el tablero, cronómetro, siguiente elemento, aciertos y errores. La navegación inferior separa la práctica, el desafío diario y las estadísticas; el engrane abre los ajustes de nivel, modo, apariencia, perfil, objetivo semanal y datos. Los temas claro, cálido y oscuro se conservan en el estado local. Los controles superiores permiten activar o desactivar el sonido y acceder a los ajustes.
-
+La comprobación de navegador es opcional y requiere Playwright instalado en un entorno de desarrollo. Ver [tests/QA.md](tests/QA.md). No existe un flujo de ejecución remota obligatorio; la publicación depende exclusivamente del mecanismo de despliegue Git del hosting.

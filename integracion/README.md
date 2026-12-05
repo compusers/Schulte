@@ -38,7 +38,7 @@ Un identificador ausente o inválido utiliza el perfil de invitado. La separaci�
 
 ## Contrato de eventos
 
-El puente valida el iframe, el origen y la versión (2.0.0, 2.0.1, 2.1.0, 2.1.1, 2.1.2, 2.2.0 o 2.2.1).
+El puente valida el iframe, el origen y la versión (2.0.0, 2.0.1, 2.1.0, 2.1.1, 2.1.2, 2.2.0, 2.2.1 o 3.0.0).
 
 | Evento | Dirección |
 |---|---|
@@ -59,3 +59,7 @@ La incorporación de la actividad debe respetar las políticas de edad, consenti
 ## Seguridad de integración
 
 La versión 2.1.0 mantiene el mismo origen como requisito. Los resultados recibidos son métricas de práctica autodeclaradas y no deben utilizarse como calificaciones certificadas. La identidad de estudiantes y el acceso a sus expedientes corresponden a la plataforma anfitriona.
+
+## Compatibilidad 3.0.0
+
+El modo embebido mantiene tableros de 3×3 a 7×7, secuencias originales y el límite de 25 segundos. El sobre de evento conserva los campos de resultado de la distribución anterior. La persistencia por identificador opaco se migra a un almacén IndexedDB independiente. La integración efectiva y la autenticación del anfitrión requieren pruebas en su entorno.

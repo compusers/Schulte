@@ -60,14 +60,7 @@ if($action!=='register'){
  $key=$m[1];$path=$real.'/'.hash('sha256',$key).'.json';
  if(!safeFile($path))fail(404,'Historial no disponible.'); 
 }
-function dayValid(mixed $d):bool {return is_string($d)&&preg_match('/\A(\d{4})-(\d{2})-(\d{2})\z/D',$d,$m)&&checkdate((int)$m[2],(int)$m[3],(int)$m[1]);}
-function cleanRow(mixed $r):?array {
- if(!is_array($r)||!isset($r['id'],$r['date'],$r['day'],$r['size'],$r['mode'],$r['score'],$r['errors'],$r['elapsed'])||!array_key_exists('daily',$r))return null;
- if(!is_string($r['id'])||!preg_match('/\A[-a-zA-Z0-9_]{1,100}\z/D',$r['id'])||!is_string($r['date'])||!preg_match('/\A\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z\z/D',$r['date'])||strtotime($r['date'])===false||!dayValid($r['day']))return null;
- $n=$r['size'];$mode=$r['mode'];$s=$r['score'];$e=$r['errors'];$t=$r['elapsed'];$daily=$r['daily'];
- if(!is_int($n)||$n<3||$n>7||!in_array($mode,['asc','desc','letters'],true)||($mode==='letters'&&$n>5)||!is_int($s)||$s<0||$s>$n*$n||!is_int($e)||$e<0||$e>100000||(!is_float($t)&&!is_int($t))||!is_finite((float)$t)||$t<0||$t>25||($s!==$n*$n&&$t!=25)||($daily!==null&&($daily!==$r['day']||$n!==5)))return null;
- return ['id'=>$r['id'],'date'=>$r['date'],'day'=>$r['day'],'size'=>$n,'mode'=>$mode,'score'=>$s,'errors'=>$e,'elapsed'=>$t,'daily'=>$daily];
-}
+require_once __DIR__ . '/server/validation.php';
 
 $incoming=[];
 if($action==='merge'){

@@ -1,4 +1,4 @@
-const test=require('node:test'),assert=require('node:assert/strict'),C=require('../core.js');
+const test=require('node:test'),assert=require('node:assert/strict'),C=require('../assets/3.0.0/core.js');
 const row=(over={})=>({id:'a',date:'2026-12-03T12:00:00.000Z',day:'2026-12-03',size:5,mode:'asc',score:25,errors:0,elapsed:15,daily:null,...over});
 test('all 13 valid configurations produce unique full boards and sequences',()=>{let count=0;for(const size of C.SIZES)for(const mode of C.MODES){if(mode==='letters'&&size>5)continue;count++;const b=C.board(size,mode);assert.equal(b.length,size*size);assert.equal(new Set(b).size,b.length);assert.equal(Math.min(...b),1);assert.equal(Math.max(...b),size*size);assert.equal(C.sequence(size,mode)[0],mode==='desc'?size*size:1);}assert.equal(count,13);});
 test('Spanish alphabet and unsupported modes',()=>{assert.equal(C.label(15,'letters'),'Ñ');assert.throws(()=>C.config(6,'letters'));assert.throws(()=>C.config(8,'asc'));});

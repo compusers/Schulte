@@ -1,5 +1,15 @@
 # Historial de versiones
 
+## 3.0.0 — Plataforma de entrenamiento visual
+
+- Inicio independiente, selector de dificultad, preparación de tres segundos y navegación de juego sin distracciones.
+- Niveles de 3×3 a 9×9, desbloqueo progresivo y siete modalidades; entrenamiento cronometrado y modo Zen.
+- Récords por configuración, puntuación, XP, objetivos, recomendaciones adaptativas y calendario de desafíos con trofeos mensuales.
+- Estadísticas de tiempos, precisión, variación mediana, mejora, mapas de búsqueda y errores por posición.
+- Persistencia IndexedDB por perfil y partida; importación compatible con formatos anteriores y alternativa local cuando IndexedDB no está disponible.
+- Código modular, recursos versionados, cuentas opcionales por clave y sincronización compatible con el esquema extendido.
+- Pruebas reproducibles en entorno local y distribución sin compilación ni ejecución remota obligatoria.
+
 ## 2.2.1 — Simplificación de controles
 
 - Retroalimentación acústica y visual como mecanismos de confirmación durante la partida.

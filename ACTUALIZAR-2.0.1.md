@@ -1,48 +1,21 @@
-# Actualización a Schulte25 2.0.1
+# Actualización y recuperación de Schulte25
 
-## Alcance
+## Despliegue
 
-La versión 2.0.1 corrige incompatibilidades de recursos asociadas a cachés de versiones anteriores. El documento principal incluye los estilos y el motor completos; los archivos fuente independientes se conservan para mantenimiento. No se modifica el contrato de la API PHP ni las claves de almacenamiento local.
+La distribución vigente es 3.0.0. La rama `main` contiene la aplicación estática, el Service Worker, los recursos versionados y la API PHP opcional. El despliegue Git de Hostinger publica directamente la raíz del repositorio. No requiere compilación.
 
-## Despliegue mediante Git en Hostinger
-
-- Repositorio: https://github.com/compusers/Schulte.git
-- Rama de publicación: `main`.
-- Destino: raíz web efectiva de `schulte.arturdevs.net`, con `index.html` directamente accesible.
-- Compilación y dependencias de producción: no requeridas.
-
-1. Realizar un respaldo de la instalación y de la configuración del servidor. Conservar los datos privados fuera de la raíz web.
-2. Configurar el despliegue Git del subdominio con la rama `main`. Si el directorio contiene una instalación anterior, revisar las condiciones de Hostinger para vincular un repositorio sin perder archivos de configuración ni datos.
-3. Ejecutar el despliegue inicial y habilitar el mecanismo de actualización automática mediante el webhook proporcionado por Hostinger, conforme a las opciones disponibles en el panel.
-4. Confirmar que los archivos del repositorio se encuentren directamente en la raíz web del subdominio. Purgar la caché de servidor o CDN si está habilitada.
-5. Comprobar el encabezado de versión y ejecutar las verificaciones funcionales descritas a continuación.
-
-Como alternativa al despliegue Git, puede extraerse el paquete completo de la versión en la misma raíz web, sustituyendo únicamente los archivos correspondientes.
+1. Conservar un respaldo de la instalación y del almacenamiento privado.
+2. Confirmar la publicación de `index.html`, `assets/3.0.0/`, `sw.js` y `.htaccess`.
+3. Acceder al sitio mediante HTTPS y verificar la versión mostrada.
+4. Si existe una PWA instalada, cerrar sus otras ventanas y abrir de nuevo la aplicación. Si persiste la versión anterior, utilizar la herramienta de recuperación.
+5. Confirmar que los perfiles y las partidas anteriores estén disponibles antes de eliminar copias antiguas.
 
 ## Recuperación de caché
 
-Cerrar las demás pestañas y la PWA instalada, si existe. Acceder a https://schulte.arturdevs.net/repair-2.0.1.html y seleccionar **Reparar y abrir Schulte**. La utilidad retira registros y entradas de caché asociados al ámbito de la aplicación, sin borrar `localStorage`.
+Abrir https://schulte.arturdevs.net/repair-2.0.1.html y seleccionar la acción de reparación. La URL se conserva por compatibilidad. La utilidad retira registros y cachés asociados al ámbito de la aplicación, sin borrar LocalStorage ni IndexedDB.
 
-No debe eliminarse el almacenamiento del sitio: el estado utiliza `schulte25.state.v2` y conserva la compatibilidad con `schulte25.history.v1`. Se recomienda exportar un respaldo JSON de los perfiles.
+No eliminar los datos del sitio desde el navegador: los historiales anteriores se conservan como respaldo de migración. La exportación JSON permite trasladar los perfiles entre instalaciones.
 
-## Verificación posterior al despliegue
+## Verificación
 
-- Confirmar que se muestre V2.0.1 y el perfil activo tenga nombre.
-- Iniciar una partida y comprobar el cronómetro, los números y los contadores de aciertos y errores.
-- Completar una ronda y verificar su registro en Progreso.
-- Instalar la PWA mediante HTTPS, verificar el registro del Service Worker y probar el arranque sin conexión después de una visita online.
-- Comprobar la sincronización únicamente cuando el endpoint y el almacenamiento privado se encuentren configurados.
-
-## Configuración HTTP y CSP
-
-No se incluye un archivo `.htaccess` en esta versión para preservar las reglas específicas del hosting. Si se requiere revalidar el HTML y el Service Worker, puede incorporarse el siguiente bloque a la configuración existente de Apache o LiteSpeed, previa revisión:
-
-```apache
-<IfModule mod_headers.c>
-  <FilesMatch "^(index\.html|sw\.js|repair-2\.0\.1\.html)$">
-    Header set Cache-Control "no-cache, must-revalidate"
-  </FilesMatch>
-</IfModule>
-```
-
-Una política CSP que bloquee scripts o estilos inline requiere hashes CSP compatibles con esta versión o una política equivalente debidamente acotada. No se recomienda deshabilitar una política global sin revisar su impacto. Ante un fallo persistente, deben comprobarse la versión del recurso servido, la consola del navegador y el estado del Service Worker.
+Comprobar inicio, selector, cronómetro, registro de partidas, desafíos, temas y recuperación offline. La sincronización solo se verifica cuando se ha habilitado expresamente en el servidor. Los recursos de versiones previas pueden mantenerse hasta que todas las ventanas activas se hayan actualizado. El acceso HTTPS y las políticas de seguridad deben verificarse en el hosting efectivo.

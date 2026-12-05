@@ -36,3 +36,7 @@ La política CSP admite audio del mismo origen y datos WAV generados localmente.
 ## Exportaciones en 2.1.2
 
 Las fechas de partidas se normalizan a ISO 8601 con año de cuatro dígitos antes de almacenar o exportar. Los datos de origen siguen siendo autodeclarados; la normalización evita interpretar fechas importadas como fórmulas en hojas de cálculo, pero no certifica el rendimiento.
+
+## Esquema de resultados 3.0.0
+
+La API conserva el modelo de credenciales privadas, los límites de peticiones, las cuotas y el bloqueo global no bloqueante. La validación se centraliza en `server/validation.php`, excluido del acceso HTTP directo. Los datos ampliados admiten límites de tiempo, modos, intervalos y recuentos por posición. Los registros anteriores se interpretan con límite de 25 segundos. El servidor no certifica la autenticidad de la partida ni ofrece cuentas de correo electrónico. La sincronización permanece deshabilitada salvo configuración explícita. El máximo remoto sigue siendo 5 MiB por solicitud e historial; un historial mayor puede mantenerse y exportarse localmente. Se recomienda actualizar todos los dispositivos antes de vincularlos al mismo historial remoto.
