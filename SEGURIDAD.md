@@ -28,3 +28,7 @@ Los historiales heredados con nombres hash SHA-256 se conservan si se configura 
 Confirmar compatibilidad de .htaccess con Apache/LiteSpeed, redirección HTTPS, encabezados efectivos, raíz pública, permisos y denegación de archivos de mantenimiento. Comprobar instalación PWA y actualización desde 2.0.1 en un dispositivo real. Verificar que la API permanezca deshabilitada si no se ha configurado el directorio privado. No ejecutar pruebas de carga en producción compartida.
 
 El endurecimiento de aplicación no sustituye los límites de procesos, CPU, disco y peticiones del proveedor ni la revisión periódica de registros.
+
+## Política de medios en 2.1.1
+
+La política CSP admite audio del mismo origen y datos WAV generados localmente. La directiva script-src permanece restringida al mismo origen, sin JavaScript inline. La protección de perfiles locales no equivale a autenticación. Los resultados autodeclarados no deben tratarse como una evaluación certificada.

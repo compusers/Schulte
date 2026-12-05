@@ -1,6 +1,6 @@
 'use strict';
-const RELEASE='2.1.0',SCOPE=self.registration.scope,CACHE='schulte25-v'+RELEASE+'-'+SCOPE,INDEX=new URL('index.html',SCOPE).href;
-const FILES=['index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','assets/2.1.0/core.js','assets/2.1.0/app.js'];
+const RELEASE='2.1.1',SCOPE=self.registration.scope,CACHE='schulte25-v'+RELEASE+'-'+SCOPE,INDEX=new URL('index.html',SCOPE).href;
+const FILES=['index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','assets/2.1.1/core.js','assets/2.1.1/feedback.js','assets/2.1.1/app.js'];
 const releaseOK=async r=>(await r.clone().text()).includes('data-schulte-release="'+RELEASE+'"');
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);for(const p of FILES){const u=new URL(p,SCOPE).href,r=await fetch(u,{cache:'reload'});if(!r.ok||(p==='index.html'&&!await releaseOK(r)))throw Error('Recurso incoherente');await c.put(u,r);}await self.skipWaiting();})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();for(const n of await caches.keys()){if(n===CACHE||!n.startsWith('schulte25-'))continue;const c=await caches.open(n),keys=await c.keys();if(keys.length&&keys.every(r=>r.url.startsWith(SCOPE)))await caches.delete(n);}})()));

@@ -1,6 +1,6 @@
 # Schulte25
 
-Aplicación web progresiva (PWA) de entrenamiento de atención y búsqueda visual mediante tablas de Schulte. Cada partida tiene una duración máxima de 25 segundos. La versión 2.1.0 utiliza HTML5, CSS y JavaScript sin dependencias externas; PHP 8.1 o superior es opcional para sincronizar historiales.
+Aplicación web progresiva (PWA) de entrenamiento de atención y búsqueda visual mediante tablas de Schulte. Cada partida tiene una duración máxima de 25 segundos. La versión 2.1.1 utiliza HTML5, CSS y JavaScript sin dependencias externas; PHP 8.1 o superior es opcional para sincronizar historiales.
 
 ## Funcionalidades
 
@@ -30,6 +30,7 @@ Antes de conectar Git a una instalación existente, debe respaldarse el contenid
 | `index.html` | Aplicación con estilos integrados y scripts versionados |
 | `styles.css` | Fuente de estilos responsive |
 | `core.js` | Motor de juego, reglas, validación y métricas |
+| `feedback.js` | Retroalimentación de audio y vibración, con detección de capacidad |
 | `app.js` | Interfaz, cronómetro, perfiles, almacenamiento e integración |
 | `sw.js` | Service Worker y caché versionada |
 | `manifest.webmanifest` | Metadatos e iconos PWA |
@@ -59,3 +60,7 @@ php -l sync.php
 ```
 
 Los resultados y las verificaciones pendientes se detallan en [el informe de calidad](tests/QA.md). La documentación de integración se encuentra en [integracion/README.md](integracion/README.md). El historial de versiones se mantiene en [CHANGELOG.md](CHANGELOG.md).
+
+## Retroalimentación del dispositivo
+
+Los controles de sonido y vibración ejecutan una prueba independiente al activarse. El audio utiliza Web Audio con desbloqueo mediante interacción directa y una alternativa WAV local. La vibración utiliza la API Vibration cuando el navegador la ofrece. La reproducción física depende del volumen multimedia, permisos, modo silencioso, No molestar y soporte del dispositivo; Safari/iOS no ofrece esta API de vibración. La interfaz informa los bloqueos detectables. No se garantiza la percepción física de la señal.

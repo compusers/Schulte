@@ -42,3 +42,7 @@ La publicación del código en Git no acredita por sí sola el despliegue de Hos
 ## 2.1.0
 
 La matriz de regresión incluye sintaxis PHP, motor, coherencia de scripts versionados y restricciones de la API con datos sintéticos. El despliegue HTTPS, cabeceras efectivas, caché del navegador, cuotas del proveedor y pruebas de integración requieren verificación en el entorno de destino. No se certifican resultados de producción sin evidencia de ejecución.
+
+## 2.1.1
+
+Las pruebas de retroalimentación simulan la reanudación del contexto de audio, reproducción WAV alternativa, vibración, ausencia de API y bloqueo. La salida acústica y háptica requiere comprobación en hardware real. La API PHP conserva el código de 2.1.0. Los resultados de práctica continúan sin certificación de integridad.

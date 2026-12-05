@@ -1,4 +1,4 @@
-# Schulte25 2.1.0 - Apache / LiteSpeed
+# Schulte25 2.1.1 - Apache / LiteSpeed
 Options -Indexes
 DirectoryIndex index.html
 <IfModule mod_rewrite.c>
@@ -17,7 +17,7 @@ Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 Header always set Strict-Transport-Security "max-age=31536000"
-Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'; object-src 'none'"
+Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; media-src 'self' data:; font-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'; object-src 'none'"
 <FilesMatch "^(index\.html|sw\.js|manifest\.webmanifest|repair-2\.0\.1\.html)$">
 Header always set Cache-Control "no-cache, must-revalidate"
 </FilesMatch>

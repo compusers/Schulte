@@ -1,5 +1,13 @@
 # Historial de versiones
 
+## 2.1.1 — Retroalimentación móvil
+
+- Desbloqueo explícito de Web Audio y reproducción posterior a la reanudación del contexto.
+- Alternativa WAV local para navegadores sin Web Audio o con reanudación fallida.
+- Pruebas independientes de sonido y vibración, patrones diferenciados y avisos de compatibilidad.
+- Recursos versionados, compatibilidad PequeLab y política CSP para audio local.
+- Pruebas automatizadas con dispositivos simulados; verificación física pendiente.
+
 ## 2.1.0 — Seguridad y disponibilidad
 
 - Políticas HTTP, HTTPS, CSP sin scripts inline y protección de archivos de mantenimiento.
