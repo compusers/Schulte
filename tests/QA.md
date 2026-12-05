@@ -50,3 +50,7 @@ Las pruebas de retroalimentación simulan la reanudación del contexto de audio,
 ## 2.1.2
 
 La regresión cubre la normalización de fechas de respaldo antes de exportar CSV. La prueba de frecuencia evita depender de la duración restante de la ventana de un minuto. La verificación acústica y háptica en hardware real y la validación del despliegue permanecen independientes de las pruebas unitarias.
+
+## 2.2.0
+
+La regresión de distribución contempla la presencia de secciones de navegación, ajustes, temas, controles de retroalimentación y coherencia de recursos versionados. Las pruebas de vibración incluyen disponibilidad, activación del usuario, contexto oculto, rechazo y llamada compatible con el objeto Navigator. La comprobación visual en navegadores y la percepción física en dispositivos requieren ejecución en el entorno de destino; no se certifican a partir de inspección estática.

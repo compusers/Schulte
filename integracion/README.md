@@ -38,7 +38,7 @@ Un identificador ausente o inválido utiliza el perfil de invitado. La separaci�
 
 ## Contrato de eventos
 
-El puente valida el iframe, el origen y la versión (2.0.0, 2.0.1, 2.1.0, 2.1.1 o 2.1.2).
+El puente valida el iframe, el origen y la versión (2.0.0, 2.0.1, 2.1.0, 2.1.1, 2.1.2 o 2.2.0).
 
 | Evento | Dirección |
 |---|---|

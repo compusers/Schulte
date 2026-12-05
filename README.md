@@ -1,6 +1,6 @@
 # Schulte25
 
-Aplicación web progresiva (PWA) de entrenamiento de atención y búsqueda visual mediante tablas de Schulte. Cada partida tiene una duración máxima de 25 segundos. La versión 2.1.2 utiliza HTML5, CSS y JavaScript sin dependencias externas; PHP 8.1 o superior es opcional para sincronizar historiales.
+Aplicación web progresiva (PWA) de entrenamiento de atención y búsqueda visual mediante tablas de Schulte. Cada partida tiene una duración máxima de 25 segundos. La versión 2.2.0 utiliza HTML5, CSS y JavaScript sin dependencias externas; PHP 8.1 o superior es opcional para sincronizar historiales.
 
 ## Funcionalidades
 
@@ -64,3 +64,9 @@ Los resultados y las verificaciones pendientes se detallan en [el informe de cal
 ## Retroalimentación del dispositivo
 
 Los controles de sonido y vibración ejecutan una prueba independiente al activarse. El audio utiliza Web Audio con desbloqueo mediante interacción directa y una alternativa WAV local. La vibración utiliza la API Vibration cuando el navegador la ofrece. La reproducción física depende del volumen multimedia, permisos, modo silencioso, No molestar y soporte del dispositivo; Safari/iOS no ofrece esta API de vibración. La interfaz informa los bloqueos detectables. No se garantiza la percepción física de la señal.
+
+## Interfaz de juego 2.2.0
+
+La pantalla de juego muestra el tablero, cronómetro, siguiente elemento, aciertos y errores. La navegación inferior separa la práctica, el desafío diario y las estadísticas; el engrane abre los ajustes de nivel, modo, apariencia, perfil, objetivo semanal y datos. Los temas claro, cálido y oscuro se conservan en el estado local. Los controles superiores muestran el estado del sonido y la vibración mediante iconos.
+
+La vibración se solicita directamente durante la interacción del usuario. En Ajustes se ofrece una prueba manual de 400 ms y un diagnóstico de disponibilidad. Una respuesta positiva de la API indica aceptación por el navegador, no confirmación de movimiento físico. El sistema operativo, el navegador y la configuración háptica pueden impedir la vibración; la PWA no puede forzarla.

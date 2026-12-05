@@ -1,5 +1,13 @@
 # Historial de versiones
 
+## 2.2.0 — Experiencia de juego móvil
+
+- Interfaz centrada en tablero y marcadores, navegación inferior para juego, desafío diario y progreso.
+- Controles de sonido, vibración y ajustes con iconos y estados accesibles.
+- Ajustes independientes de la partida, temas claro, cálido y oscuro persistentes.
+- Vibración directa en la interacción, prueba manual de 400 ms y diagnóstico de compatibilidad y activación.
+- Recursos versionados, migración de caché y conservación de perfiles e historiales.
+
 ## 2.1.2 — Integridad de exportaciones y regresión
 
 - Normalización de las fechas importadas a ISO 8601 con año de cuatro dígitos para evitar fórmulas en exportaciones CSV.
